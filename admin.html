@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Online Voting System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="admin-page">
+  <!-- Header -->
+  <header class="admin-header">
+    <div class="header-content">
+      <h1>Admin Dashboard</h1>
+      <div class="header-right">
+        <span class="admin-info">Admin: <strong id="adminName"></strong></span>
+        <button class="btn btn-secondary" onclick="downloadDataFile()">Export Data</button>
+        <label class="btn btn-secondary">
+          Import Data
+          <input type="file" id="importDataFile" accept=".json" hidden onchange="importDataFile(event)" />
+        </label>
+        <button class="btn btn-logout" onclick="adminLogout()">Logout</button>
+      </div>
+    </div>
+  </header>
+  <p class="form-message" id="adminImportMsg"></p>
+
+  <!-- Main Container -->
+  <div class="admin-container">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <nav class="nav-menu">
+        <button class="nav-btn active" onclick="switchTab('setup', this)">Election Setup</button>
+        <button class="nav-btn" onclick="switchTab('candidates', this)">Upload Candidates</button>
+        <button class="nav-btn" onclick="switchTab('voters', this)">Upload Voters</button>
+        <button class="nav-btn" onclick="switchTab('elections', this)">My Elections</button>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-content">
+      <!-- ============ ELECTION SETUP TAB ============ -->
+      <section id="setupTab" class="tab-content active">
+        <h2>Create New Election</h2>
+        <div class="setup-form">
+          <!-- Election Name -->
+          <div class="form-group">
+            <label for="electionName">Election Name *</label>
+            <input type="text" id="electionName" placeholder="e.g., Class President 2026" required />
+          </div>
+
+          <!-- Start Time -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="startTime">Start Time *</label>
+              <input type="datetime-local" id="startTime" required />
+            </div>
+
+            <!-- End Time -->
+            <div class="form-group">
+              <label for="endTime">End Time *</label>
+              <input type="datetime-local" id="endTime" required />
+            </div>
+
+            <!-- Result Declaration Time -->
+            <div class="form-group">
+              <label for="resultTime">Result Time *</label>
+              <input type="datetime-local" id="resultTime" required />
+            </div>
+          </div>
+
+          <!-- Candidates Upload Section -->
+          <div class="form-group">
+            <label for="candidatesFile">Upload Candidates Sheet *</label>
+            <input type="file" id="candidatesFile" accept=".csv,.tsv,.txt" required />
+            <p class="file-hint">Offline format: CSV, TSV, or TXT. Column A = Name, Column B = Symbol (single letter)</p>
+            <button type="button" class="btn btn-secondary" onclick="uploadCandidatesFile()">
+              Preview & Upload
+            </button>
+          </div>
+
+          <!-- Voters Upload Section -->
+          <div class="form-group">
+            <label for="votersFile">Upload Voters Sheet *</label>
+            <input type="file" id="votersFile" accept=".csv,.tsv,.txt" required />
+            <p class="file-hint">Offline format: CSV, TSV, or TXT. Column A = Username</p>
+            <button type="button" class="btn btn-secondary" onclick="uploadVotersFile()">
+              Preview & Upload
+            </button>
+          </div>
+
+          <!-- Preview Tables -->
+          <div id="previewContainer" class="preview-container hidden">
+            <!-- Candidates Preview -->
+            <div id="candidatesPreview" class="preview-section hidden">
+              <h3>Candidates Preview</h3>
+              <table id="candidatesTable" class="preview-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Symbol</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <!-- Voters Preview -->
+            <div id="votersPreview" class="preview-section hidden">
+              <h3>Voters Preview</h3>
+              <table id="votersTable" class="preview-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Username</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Create Election Button -->
+          <button class="btn btn-success" onclick="createElection()">Create Election</button>
+          <p class="form-message" id="setupMsg"></p>
+        </div>
+      </section>
+
+      <!-- ============ CANDIDATES TAB ============ -->
+      <section id="candidatesTab" class="tab-content">
+        <h2>Upload Candidates</h2>
+        <p class="tab-info">Select an election and upload candidates</p>
+        <div class="upload-form">
+          <div class="form-group">
+            <label for="candidatesSelectElection">Select Election</label>
+            <select id="candidatesSelectElection">
+              <option value="">-- Choose an election --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="candidatesUploadFile">Upload Spreadsheet File</label>
+            <input type="file" id="candidatesUploadFile" accept=".csv,.tsv,.txt" />
+          </div>
+
+          <button class="btn btn-primary" onclick="addCandidatesToElection()">Add Candidates</button>
+          <p class="form-message" id="candidatesMsg"></p>
+        </div>
+      </section>
+
+      <!-- ============ VOTERS TAB ============ -->
+      <section id="votersTab" class="tab-content">
+        <h2>Upload Voters</h2>
+        <p class="tab-info">Select an election and upload voter list</p>
+        <div class="upload-form">
+          <div class="form-group">
+            <label for="votersSelectElection">Select Election</label>
+            <select id="votersSelectElection">
+              <option value="">-- Choose an election --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="votersUploadFile">Upload Spreadsheet File</label>
+            <input type="file" id="votersUploadFile" accept=".csv,.tsv,.txt" />
+          </div>
+
+          <button class="btn btn-success" onclick="addVotersToElection()">Add Voters</button>
+          <p class="form-message" id="votersMsg"></p>
+        </div>
+      </section>
+
+      <!-- ============ ELECTIONS TAB ============ -->
+      <section id="electionsTab" class="tab-content">
+        <h2>My Elections</h2>
+        <div id="electionsContainer" class="elections-grid">
+          <!-- Elections will be loaded here -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for Sharing Link -->
+  <div id="shareModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Election Created Successfully!</h2>
+      <p class="election-id">Election ID: <strong id="shareElectionId"></strong></p>
+      <label>Share Link:</label>
+      <div class="share-link-container">
+        <input type="text" id="shareLink" readonly class="share-link-input" />
+        <button class="btn btn-small" onclick="copyShareLink()">Copy Link</button>
+      </div>
+      <button class="btn btn-primary" onclick="closeShareModal()">Done</button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voter Login - Online Voting System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <div class="auth-header-content">
+      <a href="index.html" class="back-link">&larr; Back</a>
+      <h1>Voter Portal</h1>
+      <div></div>
+    </div>
+  </header>
+
+  <main class="auth-container">
+    <section class="auth-card auth-card-voter">
+      <div class="auth-intro">
+        <p class="eyebrow">Voter Access</p>
+        <h2>Sign in or create your voter account</h2>
+        <p>Use your voter credentials to open eligible elections and cast one secure vote.</p>
+      </div>
+
+      <div class="form-toggle">
+        <button class="toggle-btn active" onclick="switchVoterForm('login')">Login</button>
+        <button class="toggle-btn" onclick="switchVoterForm('register')">Register</button>
+      </div>
+
+      <form id="voterLoginForm" class="form-section active">
+        <div class="form-group">
+          <label for="voter-username">Username</label>
+          <input type="text" id="voter-username" placeholder="Enter your username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="voterPassword">Password</label>
+          <input type="password" id="voterPassword" placeholder="Enter your password" required />
+        </div>
+
+        <div class="form-group remember-group">
+          <label>
+            <input type="checkbox" id="rememberVoter" /> Remember me
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-success" onclick="voterLogin()">Login</button>
+        <p class="form-message" id="voterLoginMsg"></p>
+      </form>
+
+      <form id="voterRegisterForm" class="form-section">
+        <div class="form-group">
+          <label for="voterNewUsername">Username</label>
+          <input type="text" id="voterNewUsername" placeholder="Create a username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="voterNewPassword">Password</label>
+          <input type="password" id="voterNewPassword" placeholder="Create a password" required />
+        </div>
+
+        <div class="form-group">
+          <label for="voterConfirmPassword">Confirm Password</label>
+          <input type="password" id="voterConfirmPassword" placeholder="Confirm your password" required />
+        </div>
+
+        <button type="button" class="btn btn-success" onclick="voterRegister()">Register</button>
+        <p class="form-message" id="voterRegisterMsg"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+  <script src="js/voter.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voter Dashboard - Online Voting System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="voter-page">
+  <header class="voter-header">
+    <div class="header-content">
+      <div>
+        <p class="section-kicker">Voter Dashboard</p>
+        <h1>Open your election</h1>
+      </div>
+      <div class="header-right">
+        <span class="voter-info">Signed in as <strong id="voterName"></strong></span>
+        <button class="btn btn-logout" onclick="voterLogout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="voter-container">
+    <section class="voter-card voter-dashboard">
+      <div id="accessSection" class="access-section">
+        <div class="dashboard-grid">
+          <div class="dashboard-panel">
+            <p class="eyebrow">Election Access</p>
+            <h2>Paste an election link or enter an election ID</h2>
+            <p class="dashboard-copy">
+              You can use the full share link from the administrator or only the election ID.
+            </p>
+
+            <div class="form-group">
+              <label for="electionId">Election Link or ID</label>
+              <input type="text" id="electionId" placeholder="Paste link or enter ID such as E123ABC" />
+              <p class="field-hint">Accepted formats: full share link or direct election code.</p>
+            </div>
+
+            <div class="dashboard-actions">
+              <button class="btn btn-success" onclick="validateAndEnterElection()">Check Election</button>
+            </div>
+            <p class="form-message" id="accessMsg"></p>
+          </div>
+
+          <aside class="dashboard-sidecard">
+            <h3>What happens next</h3>
+            <div class="mini-step">
+              <strong>1.</strong>
+              <span>The system verifies that the election exists.</span>
+            </div>
+            <div class="mini-step">
+              <strong>2.</strong>
+              <span>Your voter account is checked against the allowed voter list.</span>
+            </div>
+            <div class="mini-step">
+              <strong>3.</strong>
+              <span>You will see whether the election is not started, live now, or closed.</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div id="statusSection" class="status-section hidden">
+        <div class="status-header">
+          <div>
+            <p class="eyebrow">Election Status</p>
+            <h2 id="electionTitle"></h2>
+          </div>
+          <button class="btn btn-secondary" onclick="goBack()">Check Another Election</button>
+        </div>
+
+        <div class="status-box">
+          <div class="status-item">
+            <span class="status-label">Election ID</span>
+            <span class="status-value" id="displayElectionId"></span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Current Status</span>
+            <span class="status-value" id="electionStatus"></span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Current Time</span>
+            <span class="status-value" id="currentTime"></span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Voting Window</span>
+            <span class="status-value" id="statusWindow"></span>
+          </div>
+        </div>
+
+        <div id="statusMessage" class="status-message"></div>
+
+        <div id="votingAllowed" class="status-action-panel hidden">
+          <button class="btn btn-success" onclick="proceedToVoting()">Proceed to Vote</button>
+          <a id="statusResultLink" class="status-link-btn" href="#">View Results</a>
+        </div>
+
+        <div id="timeInfo" class="time-info hidden">
+          <p id="timeMessage"></p>
+          <div class="status-link-stack" id="statusLinkStack"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+  <script src="js/voter.js"></script>
+</body>
+</html>

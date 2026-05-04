@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cast Vote - Online Voting System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="voting-page">
+  <header class="voting-header">
+    <div class="header-content">
+      <div>
+        <p class="section-kicker">Voting Booth</p>
+        <h1 id="votingTitle">Cast Your Vote</h1>
+      </div>
+      <button class="btn btn-logout" onclick="exitVoting()">Exit</button>
+    </div>
+  </header>
+
+  <main class="voting-container">
+    <section class="voting-card">
+      <div class="voting-meta">
+        <div>
+          <p class="eyebrow">Active Election</p>
+          <h2 id="electionName">Election Name</h2>
+        </div>
+        <p class="voting-instruction">Select one candidate only. Your choice can be submitted once.</p>
+      </div>
+
+      <div class="candidates-list" id="candidatesList"></div>
+
+      <div id="voteConfirmation" class="vote-confirmation hidden">
+        <p class="confirmation-text" id="confirmationText"></p>
+        <div class="vote-buttons">
+          <button class="btn-cast" onclick="castVote()">Confirm Vote</button>
+          <button class="btn-clear" onclick="clearVoteSelection()">Clear Selection</button>
+        </div>
+      </div>
+
+      <p class="voting-message" id="votingMsg"></p>
+
+      <div class="vote-actions">
+        <button class="btn btn-success" onclick="showConfirmation()" id="submitBtn">Review Vote</button>
+        <button class="btn btn-secondary" onclick="exitVoting()">Cancel</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+  <script src="js/vote.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Election Results - Online Voting System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="result-page">
+  <header class="result-header">
+    <div class="header-content">
+      <div>
+        <p class="section-kicker">Election Results</p>
+        <h1>Result Board</h1>
+      </div>
+      <button class="btn btn-logout" onclick="exitResults()">Close</button>
+    </div>
+  </header>
+
+  <main class="result-container">
+    <section class="result-content">
+      <div class="result-heading">
+        <div>
+          <p class="eyebrow">Election</p>
+          <h2 id="resultElectionName">Election Name</h2>
+        </div>
+        <div class="result-meta-summary">
+          <span>Election ID: <strong id="resultElectionId"></strong></span>
+          <span>Last Updated: <strong id="resultUpdatedTime">--</strong></span>
+        </div>
+      </div>
+
+      <div id="resultWaiting" class="result-waiting">
+        <p>Results are not yet available.</p>
+        <p class="countdown" id="countdownTimer"></p>
+        <p id="resultWaitingMsg"></p>
+      </div>
+
+      <div id="resultsDisplay" class="hidden">
+        <div class="result-summary-bar">
+          <div class="summary-item">
+            <span class="summary-label">Total Votes Cast</span>
+            <strong id="resultTotalVotes">0</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Leading Candidate</span>
+            <strong id="resultLeader">Pending</strong>
+          </div>
+        </div>
+
+        <div class="result-grid" id="resultsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+  <script src="js/result.js"></script>
+</body>
+</html>

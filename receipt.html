@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vote Receipt - Online Voting System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="receipt-page">
+  <header class="receipt-header">
+    <div class="header-content">
+      <div>
+        <p class="section-kicker">Receipt</p>
+        <h1>Vote Confirmation</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="receipt-container">
+    <section class="receipt-card">
+      <div class="receipt-icon" aria-hidden="true">&#10003;</div>
+      <h2 class="receipt-title">Your vote has been recorded</h2>
+
+      <p class="receipt-message">
+        Your ballot was submitted successfully. The selected candidate is not shown here to preserve confidentiality.
+      </p>
+
+      <div class="receipt-info">
+        <div class="receipt-line">
+          <span class="receipt-label">Receipt No.</span>
+          <span class="receipt-value" id="receiptNumber">--</span>
+        </div>
+        <div class="receipt-line">
+          <span class="receipt-label">Voter</span>
+          <span class="receipt-value" id="receiptVoter">--</span>
+        </div>
+        <div class="receipt-line">
+          <span class="receipt-label">Election</span>
+          <span class="receipt-value" id="receiptElection">--</span>
+        </div>
+        <div class="receipt-line">
+          <span class="receipt-label">Election ID</span>
+          <span class="receipt-value" id="receiptElectionId">--</span>
+        </div>
+        <div class="receipt-line">
+          <span class="receipt-label">Vote Time</span>
+          <span class="receipt-value" id="receiptTime">--</span>
+        </div>
+      </div>
+
+      <p class="receipt-footer">
+        <strong>Important:</strong> Keep this receipt for your records. Results will appear after the configured result time.
+      </p>
+
+      <div class="receipt-actions">
+        <button class="btn btn-success" onclick="viewResults()">View Results</button>
+        <button class="btn btn-secondary" onclick="exitReceipt()">Back to Dashboard</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+  <script src="js/receipt.js"></script>
+</body>
+</html>
